@@ -1,0 +1,327 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+  --icy: rgb(237, 240, 248);
+  --cielo: rgb(181, 191, 214);
+  --marino: rgb(17, 22, 27);
+  --muted: rgb(142, 156, 183);
+  --obscuro: rgb(86, 102, 128);
+  --ff-display: "Noto Serif Display", serif;
+  --ff-body: "Montserrat", sans-serif;
+  --fw-body: 200;
+}
+
+
+html, body { 
+  margin: 0; 
+  background-color: var(--icy); 
+  color: var(--marino); 
+  font-family: var(--ff-body);
+  font-weight: var(--fw-body);
+} 
+
+header {
+  display: flex;
+  align-items: center;  
+  /* para que mis iniciales esten en la izq y el menu en la derecha */
+  justify-content: space-between;  
+  padding: 1rem 6.5rem;
+  top: 0; 
+  background-color: var(--icy);
+  border-bottom: 1px var(--cielo) solid;
+  position: sticky;
+  z-index: 1000;
+}
+
+/* NAVIGATION HEADER */
+
+.isotype img {
+  display: block;
+  height: 45px;
+  width: auto;
+}
+
+.isotype a:hover {
+  opacity: 0.6;
+}
+
+nav ul {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  font-weight: 400;
+  display: flex;
+  gap: 50px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+nav li {
+  display: inline-block;
+  position: relative;
+}
+
+nav a {
+  display: block;
+  /* padding: 1rem 1.5rem; */
+  color: var(--marino);
+  text-decoration: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+nav a:hover {
+  opacity: 0.6;
+}
+
+/* IMAGES ON DISPLAY */
+.menu_gallery {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1643 / 1050;  
+}
+
+.item {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  /* para que las imagenes no se estreche feo y si quepa en el ratio 1643 / 1050; */
+  object-fit: cover;  
+}
+
+.item-1 { 
+  left: 8%;    
+  top: 12%; 
+  width: 20.4%; 
+  height: 44%;  
+}
+
+.item-2 { 
+  left: 37.2%; 
+  top: 27%; 
+  width: 10%;   
+  height: 20.5%; 
+}
+
+.item-3 { 
+  left: 58%;   
+  top: 14%; 
+  width: 20.8%; 
+  height: 24.8%; 
+}
+
+.item-4 { 
+  left: 73.5%; 
+  top: 46%; 
+  width: 18.5%; 
+  height: 18.6%; 
+}
+
+.item-5 { 
+  left: 39.6%; 
+  top: 61%; 
+  width: 17.6%; 
+  height: 20.7%; 
+}
+
+.item-6 { 
+  left: 64.2%; 
+  top: 79%; 
+  width: 31.6%; 
+  height: 18%;   
+}
+
+/* ROTATING TUBE ANIMATION */
+.stage {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.tube {
+  --size: clamp(3rem, 10vw, 8rem);
+  position: relative;
+  width: 100%;
+  height: var(--size);
+  transform-style: preserve-3d;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  font: bold var(--size)/1 serif;
+  text-align: center;
+  text-transform: uppercase;
+  backface-visibility: hidden;
+  transform: rotateX(calc(var(--i) * 36deg))
+    translateZ(calc(var(--size) * 1.6));
+}
+
+/* TECHNICAL SKILLS */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, 290px);
+  column-gap: 150px;
+  row-gap: 115px;
+  justify-content: center;   
+  /* para q los titles de cada filita se alineen en la parte superior :) */
+  align-items: start;        
+  padding: 8.125rem 1.5rem;
+  background-color: transparent;
+  color: var(--marino);
+  text-align: left;
+}
+
+.skills h2 {
+  font-family: var( --ff-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 44px;
+}
+
+.skills p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* CARROUSEL */
+.carrousel {
+  width: 100%;
+  /* este de overflow es para esconder las fotos fuera de la pantalla NO QUITES!! */
+  overflow: hidden;          
+  padding: 9rem 0;
+  background-color: transparent;
+}
+
+.carrousel_spin {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 50s linear infinite;
+}
+
+.carrousel_group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 24px;
+  /* padding-right para el loop, no lo cambies despues */
+  padding-right: 24px;       
+}
+
+.carrousel_group img {
+  display: block;
+  width: max(220px, 22vw);
+  /* to change the size of the image, usalo para hacerlo cuadrado 1 / 1 o dejalo asi como se ve ahora */
+  aspect-ratio: 3 / 2.5; 
+  /* to not stretch the image when it crops how I want */      
+  object-fit: cover;       
+}
+
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* FOOTER */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--marino);
+    padding: 1rem 6.5rem;
+}
+
+.footer_info {
+  color: var(--icy);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.footer_social img {
+  display: block;
+  height: 1rem; 
+  /* este de width es para que las proporciones se mantengan y no se estiren! */  /* about the height of the footer_info text */
+  width: auto;     
+}
+
+/* WORK SECTION */
+.hero {
+  min-height: calc(97vh - 88px); 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* para el espaciado entre palabras */ 
+  gap: clamp(40px, 8vh, 90px); 
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.reveal {
+  display: flex;
+  flex-direction: column;
+  /* centra cada h1 */
+  align-items: center;
+}
+
+.work_text {
+  display: flex;
+  line-height: 2.5;
+  flex-direction: column;
+  /* para que las posiciones de las fotos sean relativas a esto */
+  position: relative;
+  /* hace que el hover area sea solo el texto, no el full row (osea una linea enorme) */
+  width: fit-content;     
+}
+
+.work_text a {
+  text-decoration: none;
+  border: none;
+  color: var(--marino);
+}
+
+.work_text h1 {
+  font-family: var( --ff-display);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  position: relative;
+  z-index: 20;
+  mix-blend-mode: luminosity;
+}
+
+.hover_img {
+  /* para que sea relativo a .work_text, no la pantalla entera */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: auto;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+}
+
+/* MEME jej */
+.meme {
+  display: flex;
+  width: 100%;
+  height: auto;
+  align-items: center;
+  flex-direction: column;
+}
