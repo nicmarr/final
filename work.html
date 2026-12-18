@@ -5,6 +5,7 @@
      <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Portfolio | Work</title>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="menu.js" defer></script>
     <!-- GOOGLE FONT -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,11 +18,15 @@
              <img src="./img/index/isotype.png" alt="isotype">
            </a>
         </div>
+         <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="site-menu">
+            ☰
+        </button>
          <nav id="site-menu">
             <ul class="menu">
-                <li><a href="#">WORK</a></li>
-                <li><a href="#">ABOUT</a></li>
-                <li><a href="#">CONTACT</a></li>
+                <li><a href="./work.html">WORK</a></li>
+                <li><a href="./about.html">ABOUT</a></li>
+                <li><a href="./contact.html">CONTACT</a></li>
             </ul>
         </nav>
     </header>
@@ -36,17 +41,23 @@
             </article>
 
             <article class="work_text">
-                <h1>CERAMICS</h1>
+                <a href="./ceramics.html">
+                    <h1>CERAMICS</h1>
+                </a>
                 <img class="hover_img" src="./img/work/ceramiccoral.jpg" alt="ceramic_work">
             </article>
 
             <article class="work_text">
-                <h1>PHOTOGRAPHY</h1>
+                <a href="./photography.html">
+                    <h1>PHOTOGRAPHY</h1>
+                </a>
                 <img class="hover_img" src="./img/work/phototaek.jpg" alt="photo_work">
             </article>
 
             <article class="work_text">
-                <h1>GRAPHITE</h1>
+                <a href="./graphite.html">
+                    <h1>GRAPHITE</h1>
+                </a>
                 <img class="hover_img" src="./img/work/graphitejk.JPG" alt="graphite_work">
             </article>
         </section>

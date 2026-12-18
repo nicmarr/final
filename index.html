@@ -5,6 +5,7 @@
      <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Portfolio | Home</title>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="menu.js" defer></script>
     <!-- GOOGLE FONT -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +16,15 @@
        <div class="isotype">
             <img src="./img/index/isotype.png" alt="isotype">
         </div>
+         <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="site-menu">
+            ☰
+        </button>
          <nav id="site-menu">
             <ul class="menu">
                 <li><a href="./work.html">WORK</a></li>
-                <li><a href="#">ABOUT</a></li>
-                <li><a href="#">CONTACT</a></li>
+                <li><a href="./about.html">ABOUT</a></li>
+                <li><a href="./contact.html">CONTACT</a></li>
             </ul>
         </nav>
     </header>

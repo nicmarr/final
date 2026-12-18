@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio | About</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="menu.js" defer></script>
+    <!-- GOOGLE FONT -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Serif+Display:ital,wght@0,100..900;1,100..900&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&family=Special+Gothic:wght@400..700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+       <div class="isotype">
+           <a href="./index.html">
+             <img src="./img/index/isotype.png" alt="isotype">
+           </a>
+        </div>
+         <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="site-menu">
+            ☰
+        </button>
+         <nav id="site-menu">
+            <ul class="menu">
+                <li><a href="./work.html">WORK</a></li>
+                <li><a href="./about.html">ABOUT</a></li>
+                <li><a href="./contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="aboutsection">
+      <!-- INTRO OF ME WITH PICS:) -->
+      <section class="about-reveal">
+         <article class="aboutme-intro">
+           <div class="aboutme-hola">
+             <img src="./img/about/helloImNicole.png" alt="hellonicole">
+           </div>
+             <img class="aboutme-foto" src="./img/about/me.JPG" alt="fotomia">
+         </article>
+      </section>
+
+      <section class="about-reveal">
+          <article>
+            <img class="aboutme-studio" src="./img/about/studio01.JPG" alt="Studio01">
+          </article>
+      </section>
+
+      <!-- ARTIST STATEMENT SECTION -->
+     <section class="about-reveal">
+          <article class="aboutme-statement">
+            <p>
+                My work combines the handmade materiality of ceramics with the visual language of digital design. When sculpting, I allow my hands to flow intuitively.  I learned to embrace spontaneity, to listen and respect the material, and to follow what feels right in the moment to do so. I find inspiration in visual movement, asymmetrical bodies, and the unexpected interactions that emerge while working within the process. I want my viewer to be able to trace my sculptures with their eyes, so that visually they can feel every caress of my fingers imprinted in the once-wet clay, every curve and raised edge, and that they can imagine the piece in motion, as if it were animated by a soft breeze or current.
+            </p>
+                <img src="./img/about/studio02.JPG" alt="Studio02">
+            <p>
+                A central image present in my work is the specific memories I have with people close to me. In my sculptures, I work with past conversations, phrases that have been passed down from generation to generation in my family. I transfer them, in each person's own handwriting, into digital compositions and then onto the clay. Another way I work between both mediums is by bringing textures made in clay into digital collages and prints, placing them on top of the composition as its final layer. 
+            </p>
+          </article>
+     </section>
+    </main>
+
+<!-- NOTAAA: THIS IS OUTSIDE MAIN SO THAT MY NEW BACKGROUND COLOR REACHES ALL OF THE SCREEN!!-->
+      <!-- EXHIBITIONS SECTION -->
+    <section class="about-reveal exhibitions-section">
+        <article class="title-exhibition">
+           <h1>My Exhibitions</h1>
+        </article>
+        <article class="exhibitions">
+            <img src="./img/about/IMG_6433.jpg" alt="bfaopenstud">
+             <h2>BFA OPEN STUDIO (past)</h2>
+                <p>
+                    75 Third Avenue, New York, NY 10003<br>
+                    On view: Dec 2nd, 2026
+                 </p>
+        </article>
+
+        <article class="exhibitions">
+            <img src="./img/about/entreayeryhoy.jpg" alt="entreayeryhoy">
+             <h2>ENTRE EL AYER Y HOY (upcoming)</h2>
+                <p>
+                    75 Third Avenue, New York, NY 10003<br>
+                    On view: February 7th - 10th, 2027
+                 </p>
+        </article>
+    </section>
+
+   <!-- FOOTER SECTION -->
+    <footer>
+        <div class="footer_info">
+            &copy; CREATED BY NICOLE
+        </div>
+
+        <div class="footer_social">
+            <img src="./img/index/footersocial2.png" alt="footer_social_media">
+        </div>
+    </footer>
+
+   <!-- JAVASCRIPT SECTION -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script>
+    // scroll trigger animation
+     gsap.registerPlugin(ScrollTrigger)
+       // para revelar la animacion que aparece el texto - animate every .reveal element as it enters the viewport.
+       // para esto, debes de poner el class reveal en section para encerrarlo todo en la animacion,
+       // y en article poner los classes que quieres diseñar en css.
+     gsap.utils.toArray('.about-reveal').forEach((el)=> {
+        gsap.from(el, {
+          opacity: 0,
+          y: 40,
+          duration: 2,
+          ease: 'power2.out',
+          scrollTrigger: {
+          trigger: el,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          }
+       });
+    });
+    </script>
+  </body>

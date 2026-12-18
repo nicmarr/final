@@ -47,6 +47,10 @@ header {
   opacity: 0.6;
 }
 
+.menu-toggle {
+    display: none;
+}
+
 nav ul {
   font-family: "IBM Plex Mono", monospace;
   font-size: 15px;
@@ -151,6 +155,8 @@ nav a:hover {
 }
 
 .tube {
+  /* CLAMP ES PARA QUE LAS MEDIDAS ESCALEN SEGUN EL TAMAÑO DE LA PANTALA (RESIZE)
+  PARA ASI HACERME UN FAVOR Y NO ESCRIBIR MULTIPLES COSAS EN EL MEDIA QUERIES!! */
   --size: clamp(3rem, 10vw, 8rem);
   position: relative;
   width: 100%;
@@ -266,7 +272,7 @@ footer {
   align-items: center;
   justify-content: center;
   /* para el espaciado entre palabras */ 
-  gap: clamp(40px, 8vh, 90px); 
+  gap: clamp(40px, 100px, 90px); 
   margin: 0;
   padding: 0 1rem;
 }
@@ -317,11 +323,504 @@ footer {
   z-index: 10;
 }
 
-/* MEME jej */
-.meme {
+/* EACH WORK (DESIGN, CERAMICS, ETC) PAGE */
+.work_display {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 140px 4.85%;
   display: flex;
+  flex-direction: column;
+  gap: clamp(60px, 100px, 105px);
+}
+
+.my_project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.my_project.reverse { flex-direction: row-reverse; }
+
+.my_project img {
+  /* height auto so my image does not crop or anything. so it keeps the same ratio as it is originally */
+  height: auto;
+  display: block;
+}
+
+.info_of_project {
+  width: 24%;
+  text-align: right;
+}
+
+.reverse .info { text-align: left; }
+
+.number_of_project {
+  display: block;
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(3rem, 126px, 7.5rem);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.info_of_project h2,
+.info_of_project p {
+  margin: 0;
+  font-family: var(--ff-body);
+  font-size: clamp(0.8rem, 19px, 1.25rem);
+  font-weight: var(--fw-body);
+  line-height: 1.15;
+}
+
+/* ABOUT SECTION ! */
+.aboutsection {
+  width: min(72%, 1200px);
+  margin: 0 auto;
+  padding: min(15vw, 240px) 0 90px;
+  font-family: var(--ff-body);
+  font-weight: var(--fw-body);
+}
+
+/* para que las fotos no se cropeen y mamntengan sus tamaños originales :) */
+.aboutsection img {
+  display: block;
   width: 100%;
   height: auto;
+}
+
+.aboutsection > img {
+  margin: min(20vw, 340px) 0;
+}
+
+.aboutme-intro {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  flex-direction: column;
+  /* para el espacio entre lo primero como hero y la primera foto de mi estudio
+  NOTA IMPORTANTEEE: puse en .aboutme-studio el mismo margin bottom adrede para que
+  tambien haya espacio al scrollear entre la foto de mi studio a mi artist statement*/
+  margin-bottom: 340px;
+}
+
+.aboutme-hola {
+  width: 36%;
+  margin-top: 3%;
+}
+
+.aboutme-hola p {
+  text-align: right;
+}
+
+.aboutsection .aboutme-foto {
+  width: 46%;
+}
+
+.aboutme-studio {
+  margin-bottom: 340px
+}
+
+.aboutme-statement p {
+  font-size: clamp(0.95rem, 14px, 1.4rem);
+  line-height: 1.4;
+  text-align: justify;
+  margin: 0, 30px;
+}
+
+.aboutme-statement img {
+  margin: 30px 0 36px;
+}
+
+/* EXHIBITIONS IN ABOUT SECTION */
+.exhibitions-section {
+  background-color: var(--marino);
+  color: var(--icy);
+  padding: 90px 0 20px;
+}
+.title-exhibition {
+  width: auto;
+  margin: 0 0 50px;
+  text-align: center;
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 45px, 5rem);
+  padding: 90px 0 20px;
+}
+
+.exhibitions {
+  width: min(72%, 1200px);
+  margin: 0 auto;
+  margin-bottom: 100px;
+}
+
+/* for the space between my exhibitions in the page :) */
+.exhibitions + .exhibitions {
+  margin-top: 110px;
+}
+
+.exhibitions img {
+  display: block;
+  width: 100%;
+  /* para que no se cropee*/
+  height: auto;
+}
+
+.exhibitions h2 {
+  margin: 25px 0 8px;
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 30px, 3rem);
+}
+
+.exhibitions p {
+  margin: 0;
+  font-family: var(--ff-body);
+  font-weight: var(--fw-body);
+  font-size: clamp(0.9rem, 16px, 1.2rem);
+  line-height: 1.3;
+}
+
+/* CONTACT SECTION */
+.contact {
+  display: grid;
+  grid-template-columns: 380px 520px;
+  /* este de gap es el que hace el espacio entre mi foto y el forms!! */
+  gap: 12rem;
+  justify-content: center;
+  /* NOTA: ANTES habia puesto center en vez de start, pero al poner start hace que el forms
+  se vea mas arriba Y al poner margin-top: 1rem; en .contactform se arregla para que no se vea TAN
+  arriba y se vea mas alineado con la foto, pero funciono al poner como start, asi que ten eso en cuenta
+  para futuros proyectos, start hace que se vea mas arriba pero con el margin top en otra clase lo puedes 
+  modificar que tan arriba quieres que este a tu gusto! */
+  align-items: start;
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+  box-sizing: border-box;
+}
+
+/* la foto y mi texo del lado izquierdo !! */
+.Cphoto-info .contact-photo {
+  display: block;
+  width: 120%;
+  /* para que la foto se quede de su tamaño original sin cropear again */
+  height: auto;           
+}
+
+.Cphoto-info p {
+  margin: 0.8rem 0 0;
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* el forms de contacto del lado derecho! */
+.contactform {
+  font-family: var(--ff-body);
+  font-weight: var(--fw-body);
+  margin-top: 4rem; 
+}
+
+.contactform h2 {
+  margin: 0 0 1.5rem;
+  font-family: var(--ff-body);
+  font-weight: var(--fw-body);
+  font-size: 1.6rem;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.field {
+  flex: 1;
+  margin-bottom: 1.2rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.input,
+.message {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem;
+  background: transparent;
+  border: 2px solid var(--marino);
+  border-radius: 0;
+  /* NOTAA: INHERIT obliga a un elemento a tomar el valor calculado
+  de una propiedad desde su elemento padre inmediato en el DOM
+  (OSEA ES LE COPIA AL PAPA ES COMO EL HIJITO !*/
+  font: inherit;
+  color: inherit;
+}
+
+.message {
+  height: 140px;
+  resize: vertical;
+  /* NOTAAA: este nuevo de message es para darle mas espacio a todo el form! */
+}
+
+.input:focus,
+.message:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--obscuro);
+  /* NOTAA: ESTE ES PARA QUE AL PICARLE A LOS CUADROS DEL FORMS SE VEA OBSCURITO Y NO
+  EL AZUL BRILLANTE DEFAULT*/
+}
+
+.button {
+  margin-top: 1.5rem;
+}
+
+.btn {
+  width: 140px;
+  height: 80px;
+  background: transparent;
+  border: 2px solid var(--marino);
+  border-radius: 24px;
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--marino);
+  color: var(--icy);
+}
+
+/* MEDIA QUERIES SECTION! */
+@media screen and (max-width: 768px) {
+  /* INDEX SECTION */ 
+    header {
+    padding: 12px 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+    .isotype img {
+    width: 56px;
+    height: auto;
+  }
+
+   .menu-toggle {
+    display: block;
+    margin-left: auto;
+    padding: 0.5rem;
+    border: 0;
+    background: transparent;
+    color: var(--marino);
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+   nav {
+    display: none;
+    width: 100%;
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+   nav.is-open {
+    display: block;
+  }
+
+   nav ul {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 20px;
+   margin: 0;
+   padding: 20px 16px 24px;
+   list-style: none;
+   text-align: center;
+  }
+
+   nav li {
+   width: auto;
+  }
+  
+   nav a {
+   display: block;
+   font-size: 14px;
+   text-align: center;
+  }
+
+    .menu_gallery {
+    position: relative;
+    min-height: 0; 
+    height: 92vw;
+    margin: 0;
+    margin-top: 5rem;
+    padding: 0;
+  }
+    .menu_gallery .item {
+    position: absolute;
+    margin: 0;
+  }
+
+    .menu_gallery .item img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+    /* foto ceramica 1 */
+    .item-2 { left: 24%; top: 3vw;  width: 8vw;  }
+    /* foto ceramica 2 */
+    .item-5 { left: 8%;  top: 22vw; width: 14vw; }
+    /* foto de thv */
+    .item-1 { left: 62%; top: 14vw; width: 15vw; }
+    /* foto ari blanco*/
+    .item-3 { left: 34%; top: 38vw; width: 18vw; }
+    /* foto menus */
+    .item-4 { left: 74%; top: 48vw; width: 12vw; }
+    /* el de my portfolio */
+    .item-6 { left: 16%; top: 66vw; width: 46vw; } 
+
+    .stage {
+    /* con este de margin top le das espacio,
+    subelo un poco mas en caso de querer mas !*/
+    margin-top: 13rem;
+    /* para q el tubo se escale con la pantalla */
+    height: 60vw;
+    overflow: hidden;
+  }
+
+    .skills {
+    grid-template-columns: minmax(0, 320px);
+    row-gap: 64px;
+  }
+
+    .carrousel_group {
+    gap: 16px;
+    /* para que macthee con el gap asi que el loop no tiene como ese salto raro */
+    padding-right: 16px;
+  }
+
+    .carrousel_group img {
+    /* este de height es lo que hace el carrusel verse mas grande */
+    height: 70vw;
+    /* y este hace que las imagenes mantengan sus proporciones !!*/
+    width: auto;
+    max-width: none;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+
+    footer {
+    flex-direction: row;
+    gap: 1rem;
+    padding: 2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+    .footer_info {
+    text-align: left;
+    font-size: 0.75rem;
+  }
+
+    .footer_socials {
+    width: auto;
+    max-width: 60%;
+    text-align: right;
+  }
+
+  /* EACH WORK (DESIGN, CERAMICS, ETC) SECTION */
+    .work_display {
+    padding: 0 6%;
+  }
+
+    .my_project,
+    .my_project.reverse {
+    /* esto de flex direction hace que la foto se vea arriba y el texto abajo de ella */
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 18px;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+  }
+
+    .my_project img {
+    /* NOTA IMPORTANTEEE: esto de important y width sobreescribe el inline width del
+    css regular, Y no lo cropea ! */
+    width: 100% !important;
+    height: auto;
+  }
+
+    .info_of_project,
+    .reverse .info_of_project {
+    width: 100%;
+    /* este text align center es para que el texto se vea centrado en la pagina */
+    text-align: center;
+  }
+
+    .number_of_project {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+    /* este de text align center es igual para que se vea el texto centrado (este es el del numero) */
+    text-align: center;
+  }
+
+    .info_of_project h2,
+    .info_of_project p {
+    font-size: 1rem;
+  }
+
+  /* ABOUT SECTION */
+    .aboutme-intro {
+    /* este de flex-direction column es para que las fotos se stacken una abajo de otra en vez de al lado */
+    flex-direction: column;
+    align-items: center;
+    /* gap para el espacio entre las dos fotos */
+    gap: 40px; 
+    margin-top: 3rem;
+  }
+
+    .aboutme-hola {
+    width: 75%;
+    /* este de margin-top quita el del css regular (desktop) de su 3% offset */
+    margin-top: 0;
+  }
+
+    .aboutme-intro .aboutme-foto {
+    width: 100%;
+  }
+
+    .exhibitions-section .title-exhibition h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    margin-bottom: 30px;
+    overflow-wrap: break-word;
+    /* toda esta linea nueva/grupo es para que mi titulo de my exhibitons 
+    quepa en el tamaño de la pantalla del telefono */
+  }
+
+  /* CONTACT SECTION */
+    .contact {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+    .contact-photo {
+    width: 100%;
+    /* este de max-width hace que la foto se vea mas pequeña o grande (entre mas
+    pequeño el numero pues mas chiquita la foto */
+    max-width: 260px;
+    /* hace que la foto no se cropee */  
+    height: auto;
+  }
+
+    .row {
+    flex-direction: column;
+    gap: 0;
+  } 
 }

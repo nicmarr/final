@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio | Contact</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="menu.js" defer></script>
+    <!-- GOOGLE FONT -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Serif+Display:ital,wght@0,100..900;1,100..900&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&family=Special+Gothic:wght@400..700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+       <div class="isotype">
+           <a href="./index.html">
+             <img src="./img/index/isotype.png" alt="isotype">
+           </a>
+        </div>
+         <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="site-menu">
+            ☰
+        </button>
+         <nav id="site-menu">
+            <ul class="menu">
+                <li><a href="./work.html">WORK</a></li>
+                <li><a href="./about.html">ABOUT</a></li>
+                <li><a href="./contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <!-- MY PHOTO + CONTACT INFO (LEFT SIDE)-->
+        <section class="contact">
+            <div class="Cphoto-info">
+              <img src="./img/contact/me02.jpg" alt="me02" class="contact-photo">
+                 <p>Based in NYC and México</p>
+                 <p>nm4458@nyu.edu</p>
+                 <p>+52 9991270293</p>
+            </div>
+
+        <!-- CONTACT FORM (RIGHT SIDE)-->
+            <div class="contactform">
+             <h2>Get In Touch With Me!</h2>
+               <form action="https://formspree.io/f/xvkzjzjw" method="post">
+                  <div class="row">
+                    <div class="field">
+                       <label class="label" for="firstname">First Name (required)</label>
+                       <input id="firstname" name="first-name" type="text" class="input" required />
+                    </div>
+                    <div class="field">
+                       <label class="label" for="lastname">Last Name (required)</label>
+                       <input id="lastname" name="last-name" type="text" class="input" required />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="email">Email (required)</label>
+                    <input id="email" name="email" type="email" class="input" required />
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="message">Message</label>
+                    <textarea 
+                    id="message" 
+                    name="message" 
+                    class="message"
+                    placeholder="LEAVE ME YOUR MESSAGE HERE, OR JUST EMAIL ME IF YOU'D LIKE!"
+                    ></textarea>
+                  </div>
+
+                  <div class="button">
+                    <button class="btn" type="submit">SEND</button>
+                  </div>
+                 <input type="hidden" name="_subject" value="New message from my portfolio" />
+               </form>
+            </div>
+        </section>
+    </main>
+
+   <!-- FOOTER SECTION -->
+    <footer>
+        <div class="footer_info">
+            &copy; CREATED BY NICOLE
+        </div>
+
+        <div class="footer_social">
+            <img src="./img/index/footersocial2.png" alt="footer_social_media">
+        </div>
+    </footer>
+
+   <!-- JAVASCRIPT SECTION -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script>
+    // scroll trigger animation
+     gsap.registerPlugin(ScrollTrigger)
+       // para revelar la animacion que aparece el texto - animate every .reveal element as it enters the viewport.
+       // para esto, debes de poner el class reveal en section para encerrarlo todo en la animacion,
+       // y en article poner los classes que quieres diseñar en css.
+     gsap.utils.toArray('.contact').forEach((el)=> {
+        gsap.from(el, {
+          opacity: 0,
+          y: 40,
+          duration: 2,
+          ease: 'power2.out',
+          scrollTrigger: {
+          trigger: el,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          }
+       });
+    });
+    </script>
+  </body>

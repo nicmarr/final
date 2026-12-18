@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
      <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portfolio | Work</title>
+    <title>Portfolio | Design</title>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="menu.js" defer></script>
     <!-- GOOGLE FONT -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,15 +18,133 @@
              <img src="./img/index/isotype.png" alt="isotype">
            </a>
         </div>
+         <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="site-menu">
+            ☰
+        </button>
          <nav id="site-menu">
             <ul class="menu">
-                <li><a href="#">WORK</a></li>
-                <li><a href="#">ABOUT</a></li>
-                <li><a href="#">CONTACT</a></li>
+                <li><a href="./work.html">WORK</a></li>
+                <li><a href="./about.html">ABOUT</a></li>
+                <li><a href="./contact.html">CONTACT</a></li>
             </ul>
         </nav>
     </header>
-    <main class="meme">
-        <img src="./img/graphicd/meme.png" alt="meme">
+
+    <!-- NOTA IMPORTANTE: aqui le cambie el nombre a .reveal a .work_display para que asi el css no cambiara
+     los .reveal de mis demas paginas! asi que en las demas paginas de mis work displays checar que el java 
+     del scroll trigger sea para work display y no reveal!!! -->
+
+     <!-- OTRA COSA!!: para el no tener que hacer en CSS lineas nuevas para cada foto de cada seccion
+      (ceramics, graphite, etc) tuve que poner el width aqui en el html (igual para que si las fotos de por si
+      tienen tamaños distintos, pueda yo ajustarlos como quiera sin tener que llenarme de lineas en css)-->
+    <main>
+      <!-- WORK DISPLAY + TEXT -->
+      <section class="work_display">
+        <article class="my_project">
+          <div class="info_of_project">
+            <span class="number_of_project">01</span>
+             <h2>Nova Business Cards</h2>
+             <p>Adobe Illustrator</p>
+             <p>2026</p>
+            </div>
+         <img src="./img/graphicd/NOVA_BusinessCards.jpg" alt="novacards" style="width: 64.6%">
+       </article>
+      </section>
+
+      <section class="work_display">
+       <article class="my_project reverse">
+           <div class="info_of_project">
+            <span class="number_of_project">02</span>
+             <h2>Grano Santo Menus</h2>
+             <p>Adobe Illustrator</p>
+             <p>2026</p>
+           </div>
+         <img src="./img/graphicd/GS_Menus.jpg" alt="gsmenus" style="width: 64.1%">
+       </article>
+      </section>
+
+      <section class="work_display">
+        <article class="my_project">
+          <div class="info_of_project">
+            <span class="number_of_project">03</span>
+             <h2> #1 Arirang Poster</h2>
+             <p>Adobe Photoshop</p>
+             <p>2026</p>
+            </div>
+         <img src="./img/graphicd/arirangblanco.jpg" alt="arihblanco" style="width: 60%">
+       </article>
+      </section>
+
+      <section class="work_display">
+       <article class="my_project reverse">
+           <div class="info_of_project">
+            <span class="number_of_project">04</span>
+             <h2> #2 Arirang Poster</h2>
+             <p>Adobe Photoshop</p>
+             <p>2026</p>
+           </div>
+         <img src="./img/graphicd/arirangrojo.jpg" alt="arihrojo" style="width: 60%">
+       </article>
+      </section>
+
+      <section class="work_display">
+        <article class="my_project">
+          <div class="info_of_project">
+            <span class="number_of_project">05</span>
+             <h2> #3 Arirang Poster</h2>
+             <p>Adobe Photoshop</p>
+             <p>2026</p>
+            </div>
+         <img src="./img/graphicd/arirangnegro.jpg" alt="arihneg" style="width: 60%">
+       </article>
+      </section>
+
+      <section class="work_display">
+       <article class="my_project reverse">
+           <div class="info_of_project">
+            <span class="number_of_project">06</span>
+             <h2> V</h2>
+             <p>Adobe Photoshop</p>
+             <p>2026</p>
+           </div>
+         <img src="./img/graphicd/thvframes.jpg" alt="thvframes" style="width: 70%">
+       </article>
+      </section>
     </main>
+
+   <!-- FOOTER SECTION -->
+    <footer>
+        <div class="footer_info">
+            &copy; CREATED BY NICOLE
+        </div>
+
+        <div class="footer_social">
+            <img src="./img/index/footersocial2.png" alt="footer_social_media">
+        </div>
+    </footer>
+
+   <!-- JAVASCRIPT SECTION -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script>
+    // scroll trigger animation
+     gsap.registerPlugin(ScrollTrigger)
+       // para revelar la animacion que aparece el texto - animate every .reveal element as it enters the viewport.
+       // para esto, debes de poner el class reveal en section para encerrarlo todo en la animacion,
+       // y en article poner los classes que quieres diseñar en css.
+     gsap.utils.toArray('.work_display').forEach((el)=> {
+        gsap.from(el, {
+          opacity: 0,
+          y: 40,
+          duration: 2,
+          ease: 'power2.out',
+          scrollTrigger: {
+          trigger: el,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          }
+       });
+    });
+    </script>
   </body>
